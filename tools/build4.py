@@ -26,7 +26,7 @@ SEARCH_PH = "ابحث عن دليل…"
 SEARCH_LABEL = "الموسوعة"
 FEED = "/feeds/posts/default"
 FOOT_ABOUT = "مرجع تعليمي عربي تحرره شركة جوجان لخدمات الأعمال في الرياض، في محورين: دراسات الجدوى والاستثمار، والترجمة المعتمدة."
-FOOT_LINKS = [("/topics/", "فهرس المحاور"), ("/about/", "عن الموسوعة ومنهجية التحرير")]
+FOOT_LINKS = [("/topics/", "فهرس المحاور"), ("/about/", "عن الموسوعة ومنهجية التحرير"), ("https://library.bloggoogan.com/studies/", "مكتبة جوجان: الدراسات المترجمة"), ("https://library.bloggoogan.com/books/", "مكتبة جوجان: الكتب")]
 FOOT_H = "الموسوعة"
 LIBRARY = "https://library.bloggoogan.com"
 # Books and translated studies live on library.bloggoogan.com (owner decision, 4 Nov 2026).
@@ -819,6 +819,58 @@ def apply_guide_links(keep):
         p["body"] = str(sp)
 
 
+# Contextual links encyclopedia -> library.bloggoogan.com studies (owner-approved 30 Nov 2026).
+# The library had only 2 inbound links from the encyclopedia; one topic-matched study per article, anchor = study title.
+LIB_LINKS = {
+    "/2016/11/blog-post.html": [("emarketing-saudi-commercial-banks", "التسويق|الإلكتروني|العملاء",
+        "ولمن يريد مثالًا سعوديًا مبكرًا، استطلعت دراسة ميدانية آراء موظفي ثلاثة بنوك في الرياض عن دور التسويق الإلكتروني وعوائقه، وتجد قراءتها في {a} بمكتبة جوجان.")],
+    "/2025/05/blog-post_29.html": [("mobile-marketing-saudi", "العميل|العملاء|السعر|التسعير",
+        "ومن الأمثلة المفيدة على تقسيم تجربة العميل إلى عناصر يُسأل عنها كلٌّ على حدة استطلاعٌ ميداني قديم لمستخدمي الجوال في السعودية، تجده في {a}.")],
+    "/2026/11/stock-fair-value-excel.html": [("saudi-stock-market-variables", "السوق|السهم|التقييم",
+        "ولفهم كيف تحركت سوق الأسهم السعودية تاريخيًا مع النفط والاكتتابات والمضاربة، راجع {a} في مكتبة جوجان.")],
+    "/2026/11/risk-assessment-financial-company.html": [("islamic-banks-globalization", "المصرف|البنك|المخاطر",
+        "وللاطلاع على نقاش أكاديمي لتحديات المصارف الإسلامية بعد تحرير الخدمات المالية، اقرأ {a}.")],
+    "/2025/06/blog-post_5.html": [("employee-training-benefit", "التدريب|الموظف",
+        "وتوضح دراسة ميدانية سعودية في قطاع الكهرباء أسباب ضعف استفادة الموظفين من التدريب، وقراءتها في {a}.")],
+    "/2026/11/financial-ratios-analysis-excel.html": [("accounting-policies-disclosure", "القوائم المالية|الإفصاح|المحاسب",
+        "وقبل حساب النسب تحقق مما تفصح عنه الشركة من سياسات محاسبية؛ دراسة تطبيقية على 16 شركة صناعية سعودية تعرض ذلك في {a}.")],
+    "/2026/11/2026.html": [("tax-revenue-effort-developing-countries", "الإيرادات|الحكومي|الاقتصاد",
+        "ولمن يهتم بالعوامل التي ترفع الإيرادات الحكومية في الدول النامية، توجد قراءة في ورقة لصندوق النقد الدولي بعنوان {a}.")],
+    "/2026/11/riyadh-sme-challenges.html": [("saudization-official-procedures", "التوطين|السعودة|الموظف|العمالة",
+        "وللخلفية التاريخية لإجراءات التوطين وأسباب تعثرها في بداياتها، راجع {a} في مكتبة جوجان.")],
+    "/2012/08/blog-post_26.html": [("org-culture-hr-development-tvtc", "الثقافة التنظيمية",
+        "وتعرض دراسة تطبيقية على 147 مديرًا في المؤسسة العامة للتعليم الفني والتدريب المهني أبعاد الثقافة التنظيمية وأثرها في تطوير الموارد البشرية، وقراءتها في {a}.")],
+}
+
+
+def apply_lib_links(keep):
+    idx = {p["path"]: p for p in keep}
+    titles = {}
+    for f in (HERE / "content" / "posts").glob("*.md"):
+        s = f.read_text(encoding="utf-8")
+        ms, mt = re.search(r"^slug: (.+)$", s, re.M), re.search(r"^title: (.+)$", s, re.M)
+        if ms and mt:
+            titles[ms.group(1).strip()] = mt.group(1).strip()
+    for path, items in LIB_LINKS.items():
+        p = idx.get(path)
+        if not p:
+            print("lib-link: missing", path); continue
+        sp = BeautifulSoup(p["body"], "html.parser")
+        top = [x for x in sp.find_all("p") if x.find_parent(["li", "table", "nav", "blockquote", "aside", "details", "figure"]) is None
+               and not (x.find_parent(class_=True) and x.find_parent(class_=True).name == "div") and len(x.get_text(strip=True)) > 60]
+        first_h2 = sp.find("h2")
+        cands = [x for x in top if first_h2 is None or any(h is first_h2 for h in x.find_all_previous("h2"))]
+        for slug, kw, tpl in items:
+            url = f"{LIBRARY}/studies/{slug}/"
+            if url in p["body"] or slug not in titles:
+                print("lib-link: skip", path, slug); continue
+            hit = next((x for x in cands if re.search(kw, x.get_text())), cands[-1] if cands else None)
+            if hit is None:
+                print("lib-link: no paragraph", path); continue
+            hit.insert_after(BeautifulSoup("<p>" + tpl.format(a=f'<a href="{url}">{esc(titles[slug])}</a>') + "</p>", "html.parser").p)
+        p["body"] = str(sp)
+
+
 def build(feed, dist):
     dist = Path(dist)
     if dist.exists():
@@ -855,6 +907,7 @@ def build(feed, dist):
     apply_overrides(keep)
     apply_clusters(keep)
     apply_guide_links(keep)
+    apply_lib_links(keep)
     # Owner decision 18 Nov 2026: legacy posts that only redirected to the homepage answer 410 Gone instead.
     gone = sorted(k for k, v in redirects.items() if v == "/")
     for k in gone:
