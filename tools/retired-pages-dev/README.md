@@ -5,3 +5,8 @@
   (the first commit of this repository). Hashes: `backup-sha256-d8e5b02.json`.
 - Now deployed with `_worker.js` here: each old URL 301s to its counterpart on www.bloggoogan.com
   (107 same path, 11 to the page that replaced them). Rollback: redeploy commit d8e5b02's `site/` folder to that project.
+
+## googan-market-study.pages.dev
+- One page (checklist, 214 words). Backup: `market-study-backup/index.html` (SHA-256 matched live copy 1 Dec 2026).
+- Content was largely covered by /2025/05/blog-post_31.html; its unique part (6-question checklist incl. imports, gap, assumptions) was rewritten into that article as section #checklist. The old text also said «منذ 1996» for Saudi feasibility work, which is inaccurate (KSA since 2013) and was not carried over.
+- Deployed `market-study-redirect/_worker.js`: every path 301 -> https://www.bloggoogan.com/2025/05/blog-post_31.html
