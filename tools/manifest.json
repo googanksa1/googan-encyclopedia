@@ -145,9 +145,7 @@
 "/2016/11/blog-post.html",
 "/2012/08/blog-post_30.html",
 "/2012/08/blog-post_726.html",
-"/2012/08/blog-post_6435.html",
 "/2012/08/blog-post_26.html",
-"/2012/07/blog-post.html",
 "/2012/06/blog-post_9182.html",
 "/2012/03/blog-post.html",
 "/2011/06/change-management.html",
@@ -228,6 +226,8 @@
 "/2025/09/blog-post.html": "/2025/06/blog-post_16.html",
 "/2025/06/blog-post_4.html": "/2026/11/lithium-ion-battery-recycling-factory.html",
 "/2025/06/blog-post_24.html": "/2026/11/lithium-ion-battery-recycling-factory.html",
+"/2012/08/blog-post_6435.html": "/2012/08/blog-post_726.html",
+"/2012/07/blog-post.html": "/2025/06/blog-post_6.html",
 "/2026/08/certified-translation-office-riyadh.html.html": "/2026/08/certified-translation-office-riyadh.html"
 },
 "extra_reasons": {
