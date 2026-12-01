@@ -8,5 +8,5 @@
 
 ## googan-market-study.pages.dev
 - One page (checklist, 214 words). Backup: `market-study-backup/index.html` (SHA-256 matched live copy 1 Dec 2026).
-- Content was largely covered by /2025/05/blog-post_31.html; its unique part (6-question checklist incl. imports, gap, assumptions) was rewritten into that article as section #checklist. The old text also said «منذ 1996» for Saudi feasibility work, which is inaccurate (KSA since 2013) and was not carried over.
+- Content was largely covered by /2025/05/blog-post_31.html; its unique part (6-question checklist incl. imports, gap, assumptions) was rewritten into that article as section #checklist. The company line was restored in the owner-approved form: «خبرة منذ 1996 في دراسات الجدوى للسوق السعودي، وحضور استثماري في المملكة منذ 2013». The translation/ISO 17100 footer line was not carried over (studies and translation are kept separate).
 - Deployed `market-study-redirect/_worker.js`: every path 301 -> https://www.bloggoogan.com/2025/05/blog-post_31.html

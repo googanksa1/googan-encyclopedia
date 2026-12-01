@@ -206,6 +206,7 @@ def _build(dist, M):
         ll += [f"- [{p['title']}]({SITE}{p['path']}): {p['desc']}" for p in by_field[k]]
     ll += ["", "## الكتب", ""] + [f"- [{b['title']}]({SITE}/books/{b['slug']}/): {b['desc']}" for b in books.BOOKS]
     (out / "llms.txt").write_text("\n".join(ll) + "\n", encoding="utf-8")
+    (out / f"{M.INDEXNOW_KEY}.txt").write_text(M.INDEXNOW_KEY, encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     fi = "".join(f'<entry><title>{esc(p["title"])}</title><link href="{SITE}{p["path"]}"/><id>{SITE}{p["path"]}</id><published>{p["published"]}</published><updated>{p["updated"]}</updated><summary>{esc(p["desc"])}</summary></entry>' for p in studies[:30])
     (out / "feed.xml").write_text(f'<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>{NAME}</title><link href="{SITE}/"/><id>{SITE}/</id><updated>{studies[0]["updated"] if studies else today}</updated>{fi}</feed>', encoding="utf-8")
