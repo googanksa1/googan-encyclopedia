@@ -16,6 +16,9 @@ warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
 HERE = Path(__file__).parent
 SITE = B.SITE
 NAME = "موسوعة جوجان للأعمال والاستثمار والترجمة"
+# Scientific/professional supervisor (owner-approved 1 Dec 2026). Facts only from googanconsult.com team list and Googan's own published pages.
+SUPERVISOR_ID = "https://www.bloggoogan.com/about/#supervisor"
+SUPERVISOR_REF = {"@type": "Person", "@id": SUPERVISOR_ID, "name": "د. علي الياسين"}
 SHORT = "موسوعة جوجان"
 TAGLINE = "للأعمال والاستثمار والترجمة"
 STRIP = "مرجع عربي مجاني في الجدوى والاستثمار والترجمة المعتمدة"
@@ -949,7 +952,7 @@ def build(feed, dist):
         body = f"""<div class="art-head {pc}"><div class="wrap art-head-grid">
 <div class="art-head-copy">{crumbs(cr)}<a class="pill" href="/topics/{p['topic']}/">{t[0]}</a><h1>{esc(p['title'])}</h1>
 <p class="meta"><span>{icon('cal')}نُشر <time datetime="{iso_pub}">{d_pub}</time></span>{upd}<span>{icon('clock')}{p['mins']} دقيقة قراءة</span></p>
-<p class="byline"><span>تحرير: فريق موسوعة جوجان</span><span>آخر مراجعة: {REVIEWED}</span></p></div>
+<p class="byline"><span>تحرير: فريق موسوعة جوجان</span><span>إشراف: <a href="/about/#supervisor">د. علي الياسين</a></span><span>آخر مراجعة: {REVIEWED}</span></p></div>
 <figure class="art-hero">{pimg(p['photo'], p['title'], 960, 600, eager=True, sizes='(max-width:900px) 100vw, 46vw')}</figure>
 </div></div>
 <div class="wrap art-grid">
@@ -968,7 +971,7 @@ def build(feed, dist):
                {"@type": "Article", "@id": url + "#article", "headline": p["title"][:110], "description": p["desc"], "image": [purl(p["photo"], 1200, 675)],
                 "datePublished": p["published"], "dateModified": p["updated"], "inLanguage": "ar", "mainEntityOfPage": url,
                 "articleSection": t[0], "wordCount": p["words"],
-                "author": {"@type": "Organization", "name": "فريق موسوعة جوجان", "url": SITE + "/about/"}, "publisher": {"@id": SITE + "/#org"}},
+                "author": {"@type": "Organization", "name": "فريق موسوعة جوجان", "url": SITE + "/about/"}, "editor": SUPERVISOR_REF, "publisher": {"@id": SITE + "/#org"}},
                {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + (u or p["path"])} for i, (n, u) in enumerate(cr)]}]}]
         out = dist / "_posts" / (re.sub(r"[^A-Za-z0-9_-]", "_", p["path"].strip("/")[:-5]) + ".html")
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -1079,7 +1082,14 @@ def build(feed, dist):
     about = banner("عن الموسوعة ومنهجية التحرير", "من يحرر الموسوعة، وكيف نختار المحتوى ونراجعه ونصححه.", crumbs([("الموسوعة", "/"), ("عن الموسوعة", None)])) + f"""<div class="wrap narrow prose about">
 <h2 id="who">من نحن</h2><p>«{NAME}» مرجع تعليمي عربي تحرره شركة جوجان لخدمات الأعمال في الرياض. تخدم الموسوعة قسمين في الشركة: قسم الدراسات والاستشارات (<a href="{CONSULT}">googanconsult.com</a>) وقسم الترجمة المعتمدة (<a href="{TRANSL}">googantranslation.com</a>).</p>
 <p>تغطي الموسوعة محورين: دراسات الجدوى والاستثمار والإدارة في السعودية، والترجمة المعتمدة وإجراءات الوثائق. أما الكتب والدراسات العلمية المترجمة فتُنشر في موقع مستقل هو <a href="https://library.bloggoogan.com/">مكتبة جوجان</a>.</p>
-<h2 id="editors">من يكتب المحتوى ويراجعه</h2><p>تُعِدّ شركة جوجان محتوى الموسوعة، ويصدر بإشراف المدير العام للشركة د. علي الياسين، وتُنسب المقالات إلى الشركة لا إلى أفراد.</p>
+<h2 id="editors">من يكتب المحتوى ويراجعه</h2><p>يُعِدّ فريق شركة جوجان محتوى الموسوعة والمكتبة، وتُنسب المقالات إلى الشركة لا إلى أفراد، ويتولى الإشراف العلمي والمهني عليها المدير العام للشركة.</p>
+<h2 id="supervisor">المشرف العلمي والمهني: د. علي الياسين</h2>
+<p>د. علي الياسين هو المدير العام لشركة جوجان لخدمات الأعمال، كما يظهر في <a href="https://googanconsult.com/">قائمة فريق الشركة على موقع جوجان للاستشارات</a>. ويشرف على المحتوى العلمي والمهني في الموسوعة و<a href="https://library.bloggoogan.com/">مكتبة جوجان</a>.</p>
+<ul>
+<li>شارك مع المستشار د. محمد الطياش والمستشار محمود علوان في إعداد كتاب الشركة المجاني <a href="https://library.bloggoogan.com/books/from-idea-to-successful-business/">«من الفكرة إلى المشروع الناجح»</a> (الرياض، 2026)، وهو دليل في تقييم الأفكار ودراسات الجدوى.</li>
+<li>تسلّم مع د. محمد الطياش جائزة المركز الأول في برنامج «بصمة بلدي» لعام 2024 التابع لوزارة البلديات والإسكان، نيابة عن الشركة (<a href="/2026/11/googan-basmat-baladi-award-2024.html">تفاصيل الجائزة</a>).</li>
+<li>يدير شركة تعمل في مجالين: دراسات الجدوى وأبحاث السوق والاستشارات الاقتصادية والإدارية (<a href="{CONSULT}">googanconsult.com</a>)، والترجمة المعتمدة (<a href="{TRANSL}">googantranslation.com</a>).</li>
+</ul>
 <h2 id="credentials">الشركة واعتماداتها</h2><ul>
 <li>الاسم النظامي: شركة جوجان لخدمات الأعمال (Googan Business Services Company)، الرياض، المملكة العربية السعودية.</li>
 <li>السجل التجاري: 7002556061 (الدراسات والاستشارات) و7036270002 (الترجمة المعتمدة).</li>
@@ -1105,6 +1115,7 @@ def build(feed, dist):
                        "address": {"@type": "PostalAddress", "streetAddress": "طريق فرع الملك عبدالعزيز، مبنى الراشدي الدولي 1، الدور الأول، مكتب 2، حي المصيف", "addressLocality": "الرياض", "postalCode": "12465", "addressCountry": "SA"},
                        "contactPoint": [{"@type": "ContactPoint", "contactType": "الدراسات والاستشارات", "telephone": "+966507975011", "url": CONSULT},
                                         {"@type": "ContactPoint", "contactType": "الترجمة المعتمدة", "telephone": "+966543784171", "url": TRANSL}]}},
+        {"@type": "Person", "@id": SUPERVISOR_ID, "name": "د. علي الياسين", "jobTitle": "المدير العام", "worksFor": {"@id": SITE + "/#org"}, "url": SUPERVISOR_ID},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الموسوعة", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "عن الموسوعة", "item": SITE + "/about/"}]}]}]), encoding="utf-8")
     nf = banner("الصفحة غير موجودة", "ربما نُقلت الصفحة أو حُذفت. ابحث عن الدليل الذي تريده أو ابدأ من فهرس المحاور.") + f"""<div class="wrap narrow nf"><form class="search big" action="https://www.google.com/search" method="get" role="search" data-search><input type="hidden" name="as_sitesearch" value="bloggoogan.com"><label class="sr" for="q-nf">ابحث في الموسوعة</label><input id="q-nf" type="search" name="q" placeholder="ابحث عن دليل…" autocomplete="off" data-q><button type="submit" aria-label="ابحث">{icon('search')}<span>ابحث</span></button><div class="results" role="listbox" hidden></div></form><p><a class="btn" href="/topics/">فهرس المحاور</a> <a class="btn ghost" href="/">الصفحة الرئيسية</a></p></div>"""
     (dist / "404.html").write_text(page(f"الصفحة غير موجودة | {SHORT}", "الصفحة غير موجودة.", "/404", nf, noindex=True), encoding="utf-8")
