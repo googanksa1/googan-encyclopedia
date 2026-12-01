@@ -187,6 +187,9 @@ def scrub(body, topic_svc):
     root = s.body or s
     for t in root.find_all(["fb:like", "fb:comments", "form", "input", "button", "select", "textarea", "svg"]):
         t.decompose()
+    # The page template already prints the title as the only <h1>; any <h1> inside the body becomes <h2>.
+    for h in root.find_all("h1"):
+        h.name = "h2"
     for f in root.find_all("iframe"):
         src = f.get("src", "")
         if "youtube.com/embed" in src:
@@ -988,8 +991,14 @@ def build(feed, dist):
 {f'<div class="wrap hub-intro prose"><p>{hub_text}</p></div>' if hub_text else ''}
 <div class="wrap list-grid"><section class="cards" aria-labelledby="list-h"><h2 class="sr" id="list-h">أدلة {t[0]} مرتبة حسب الشمول</h2>{''.join(card(p, i + 1, 'الدليل الأشمل' if i == 0 else None) for i, p in enumerate(lst))}</section>
 <aside class="list-side">{cta(t[2], 'box', t[0])}<div class="side-box"><h2>محاور قريبة</h2><ul class="links">{''.join(f'<li><a href="/topics/{x}/">{TOPICS[x][0]}<em>{len(by_topic[x])}</em></a></li>' for x in other)}</ul></div></aside></div>"""
-        ld = [{"@context": "https://schema.org", "@graph": [org, {"@type": "CollectionPage", "name": t[0], "url": f"{SITE}/topics/{k}/", "inLanguage": "ar",
-               "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + p["path"], "name": p["title"]} for i, p in enumerate(lst)]}}]}]
+        ld = [{"@context": "https://schema.org", "@graph": [org, {"@type": "CollectionPage", "@id": f"{SITE}/topics/{k}/#page", "name": t[0], "url": f"{SITE}/topics/{k}/", "inLanguage": "ar",
+               "description": desc_of(hub_text or intro, ""), "isPartOf": {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": NAME},
+               "publisher": {"@id": SITE + "/#org"}, "breadcrumb": {"@id": f"{SITE}/topics/{k}/#crumbs"},
+               "mainEntity": {"@type": "ItemList", "numberOfItems": len(lst), "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + p["path"], "name": p["title"]} for i, p in enumerate(lst)]}},
+               {"@type": "BreadcrumbList", "@id": f"{SITE}/topics/{k}/#crumbs", "itemListElement": [
+                   {"@type": "ListItem", "position": 1, "name": "الموسوعة", "item": SITE + "/"},
+                   {"@type": "ListItem", "position": 2, "name": "المحاور", "item": SITE + "/topics/"},
+                   {"@type": "ListItem", "position": 3, "name": t[0], "item": f"{SITE}/topics/{k}/"}]}]}]
         d = dist / "topics" / k
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(page(f"{t[0]}: أدلة ومراجع | {SHORT}", desc_of(hub_text or intro, ""), f"/topics/{k}/", body, ld=ld, og_image=purl(topic_photo[k], 1200, 630),
@@ -1003,7 +1012,12 @@ def build(feed, dist):
 <section class="pillar-sec pa"><h2>{icon('chart')}محور الجدوى والاستثمار</h2><ul class="topic-cards pa">{topic_cards('A')}</ul></section>
 <section class="pillar-sec pb"><h2>{icon('globe')}محور الترجمة المعتمدة</h2><ul class="topic-cards pb">{topic_cards('B')}</ul></section>
 </div>"""
-    (dist / "topics" / "index.html").write_text(page(f"فهرس المحاور | {SHORT}", "فهرس محاور موسوعة جوجان: دراسات الجدوى والاستثمار في السعودية، والترجمة المعتمدة والخدمات اللغوية.", "/topics/", idx), encoding="utf-8")
+    idx_desc = "فهرس محاور موسوعة جوجان: دراسات الجدوى والاستثمار في السعودية، والترجمة المعتمدة والخدمات اللغوية."
+    idx_ld = [{"@context": "https://schema.org", "@graph": [org, {"@type": "CollectionPage", "@id": SITE + "/topics/#page", "name": "فهرس محاور الموسوعة", "url": SITE + "/topics/",
+               "inLanguage": "ar", "description": idx_desc, "isPartOf": {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": NAME}, "publisher": {"@id": SITE + "/#org"},
+               "mainEntity": {"@type": "ItemList", "numberOfItems": len(live_topics), "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/topics/{k}/", "name": TOPICS[k][0]} for i, k in enumerate(live_topics)]}},
+              {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الموسوعة", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "المحاور", "item": SITE + "/topics/"}]}]}]
+    (dist / "topics" / "index.html").write_text(page(f"فهرس المحاور | {SHORT}", idx_desc, "/topics/", idx, ld=idx_ld), encoding="utf-8")
 
     # ---------------- home
     A = sorted([p for p in keep if TOPICS[p["topic"]][1] == "A"], key=lambda x: -x["words"])
@@ -1064,8 +1078,12 @@ def build(feed, dist):
     # ---------------- about / 404
     about = banner("عن الموسوعة ومنهجية التحرير", "من يحرر الموسوعة، وكيف نختار المحتوى ونراجعه ونصححه.", crumbs([("الموسوعة", "/"), ("عن الموسوعة", None)])) + f"""<div class="wrap narrow prose about">
 <h2 id="who">من نحن</h2><p>«{NAME}» مرجع تعليمي عربي تحرره شركة جوجان لخدمات الأعمال في الرياض. تخدم الموسوعة قسمين في الشركة: قسم الدراسات والاستشارات (<a href="{CONSULT}">googanconsult.com</a>) وقسم الترجمة المعتمدة (<a href="{TRANSL}">googantranslation.com</a>).</p>
+<p>تغطي الموسوعة محورين: دراسات الجدوى والاستثمار والإدارة في السعودية، والترجمة المعتمدة وإجراءات الوثائق. أما الكتب والدراسات العلمية المترجمة فتُنشر في موقع مستقل هو <a href="https://library.bloggoogan.com/">مكتبة جوجان</a>.</p>
+<h2 id="editors">من يكتب المحتوى ويراجعه</h2><p>تُعِدّ شركة جوجان محتوى الموسوعة، ويصدر بإشراف المدير العام للشركة د. علي الياسين، وتُنسب المقالات إلى الشركة لا إلى أفراد.</p>
 <h2 id="credentials">الشركة واعتماداتها</h2><ul>
 <li>الاسم النظامي: شركة جوجان لخدمات الأعمال (Googan Business Services Company)، الرياض، المملكة العربية السعودية.</li>
+<li>السجل التجاري: 7002556061 (الدراسات والاستشارات) و7036270002 (الترجمة المعتمدة).</li>
+<li>العنوان: الرياض، حي المصيف، طريق فرع الملك عبدالعزيز، مبنى الراشدي الدولي 1، الدور الأول، مكتب 2 (العنوان الوطني المختصر RHYA6533).</li>
 <li>خبرة تمتد لأكثر من 30 عاماً في الأردن والسعودية.</li>
 <li>شهادة ISO 17100:2015 الخاصة بمقدمي خدمات الترجمة، رقم RSBV-2601-9791، صادرة عن Royal Stancert B.V.</li>
 <li>شهادة ISO 9001:2015 لنظام إدارة الجودة، رقم 241026019612، صادرة عن ARS Assessment.</li>
@@ -1077,11 +1095,17 @@ def build(feed, dist):
 <li>البريد الإلكتروني: <a href="/about/#contact" data-ce><span data-ce-text>راسلنا</span></a></li>
 </ul>
 <h2 id="method">منهجية التحرير</h2><ul><li>تنشر الموسوعة أدلة تعليمية تشرح المفاهيم والخطوات العامة، ولا تنشر وعوداً بنتائج أو تقييمات.</li><li>عند ذكر اشتراط نظامي أو رقم رسمي نحيل إلى مصدره، ونذكر تاريخ آخر مراجعة على كل صفحة.</li><li>رُتّبت الأدلة في القوائم حسب شمول المحتوى (حجمه وعدد أقسامه)، وليس حسب تقييمات.</li><li>دُمجت المقالات المكررة، وأُحيلت المقالات القصيرة أو الخارجة عن تخصص الموسوعة إلى أقرب صفحة مناسبة، مع الحفاظ على روابطها القديمة.</li></ul>
-<h2 id="images">الصور</h2><p>الصور الرئيسية في المقالات صور توضيحية من منصة Unsplash، ولا تمثل مشاريع أو عملاء لجوجان.</p>
+<h2 id="images">الصور</h2><p>الصور في المقالات إما صور توضيحية من منصة Unsplash أو رسوم أعدّتها جوجان للموسوعة، ولا تمثل مشاريع أو عملاء لجوجان ما لم يُذكر ذلك صراحة.</p>
 <h2 id="fix">التصحيح والتواصل</h2><p>لملاحظة أو تصحيح على أي مقال راسلنا عبر <a href="/about/#contact" data-ce><span data-ce-text>البريد الإلكتروني</span></a> مع رابط المقال.</p>
 <h2 id="disclaimer">إخلاء المسؤولية</h2><p>المحتوى تعليمي عام ولا يغني عن استشارة مهنية لحالتك أو عن الرجوع إلى الجهة الرسمية المختصة.</p></div>"""
     (dist / "about").mkdir(exist_ok=True)
-    (dist / "about" / "index.html").write_text(page(f"عن الموسوعة ومنهجية التحرير | {SHORT}", "من يحرر موسوعة جوجان، وكيف نختار المحتوى ونراجعه ونصححه، ومصدر الصور.", "/about/", about, ld=[{"@context": "https://schema.org", "@graph": [org, {"@type": "AboutPage", "name": "عن الموسوعة", "url": SITE + "/about/"}]}]), encoding="utf-8")
+    (dist / "about" / "index.html").write_text(page(f"عن الموسوعة ومنهجية التحرير | {SHORT}", "من يحرر موسوعة جوجان، وكيف نختار المحتوى ونراجعه ونصححه، ومصدر الصور.", "/about/", about, ld=[{"@context": "https://schema.org", "@graph": [org, {"@type": "AboutPage", "@id": SITE + "/about/#page", "name": "عن الموسوعة ومنهجية التحرير", "url": SITE + "/about/", "inLanguage": "ar",
+        "isPartOf": {"@id": SITE + "/#site"}, "about": {"@id": SITE + "/#org"},
+        "mainEntity": {"@type": "Organization", "@id": SITE + "/#org", "name": "شركة جوجان لخدمات الأعمال", "alternateName": "Googan Business Services Company",
+                       "address": {"@type": "PostalAddress", "streetAddress": "طريق فرع الملك عبدالعزيز، مبنى الراشدي الدولي 1، الدور الأول، مكتب 2، حي المصيف", "addressLocality": "الرياض", "postalCode": "12465", "addressCountry": "SA"},
+                       "contactPoint": [{"@type": "ContactPoint", "contactType": "الدراسات والاستشارات", "telephone": "+966507975011", "url": CONSULT},
+                                        {"@type": "ContactPoint", "contactType": "الترجمة المعتمدة", "telephone": "+966543784171", "url": TRANSL}]}},
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الموسوعة", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "عن الموسوعة", "item": SITE + "/about/"}]}]}]), encoding="utf-8")
     nf = banner("الصفحة غير موجودة", "ربما نُقلت الصفحة أو حُذفت. ابحث عن الدليل الذي تريده أو ابدأ من فهرس المحاور.") + f"""<div class="wrap narrow nf"><form class="search big" action="https://www.google.com/search" method="get" role="search" data-search><input type="hidden" name="as_sitesearch" value="bloggoogan.com"><label class="sr" for="q-nf">ابحث في الموسوعة</label><input id="q-nf" type="search" name="q" placeholder="ابحث عن دليل…" autocomplete="off" data-q><button type="submit" aria-label="ابحث">{icon('search')}<span>ابحث</span></button><div class="results" role="listbox" hidden></div></form><p><a class="btn" href="/topics/">فهرس المحاور</a> <a class="btn ghost" href="/">الصفحة الرئيسية</a></p></div>"""
     (dist / "404.html").write_text(page(f"الصفحة غير موجودة | {SHORT}", "الصفحة غير موجودة.", "/404", nf, noindex=True), encoding="utf-8")
 

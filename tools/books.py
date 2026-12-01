@@ -239,13 +239,18 @@ def build_books(dist, *, page, banner, crumbs, esc, icon, transl, short, ver):
     chips = "".join(f'<a class="bk-chip" href="/books/c/{k}/">{v[0]} <span>{sum(1 for b in BOOKS if b["category"] == k)}</span></a>' for k, v in CATEGORIES.items() if any(b["category"] == k for b in BOOKS))
     body = banner("مكتبة الكتب", f"{len(BOOKS)} كتاباً من إصدارات جوجان وترجماتها، تُقرأ كاملة ومجاناً على الموقع بتقليب الصفحات.", crumbs([(short, "/"), ("مكتبة الكتب", None)])) + \
         f'<div class="wrap"><nav class="bk-chips" aria-label="تصنيفات الكتب">{chips}</nav>{category_sections(esc, counts=counts)}</div>'
-    (root / "index.html").write_text(page(f"مكتبة الكتب | {short}", "كتب مترجمة تُقرأ مجاناً بتقليب الصفحات، مصنفة حسب الموضوع ونوع الكتاب.", "/books/", body), encoding="utf-8")
+    from library import coll_ld
+    bk_desc = "كتب مترجمة تُقرأ مجاناً بتقليب الصفحات، مصنفة حسب الموضوع ونوع الكتاب."
+    bk_ld = coll_ld("مكتبة الكتب", "/books/", bk_desc, [(b["title"], f"/books/{b['slug']}/") for b in BOOKS], [(short, "/"), ("مكتبة الكتب", "/books/")])
+    (root / "index.html").write_text(page(f"مكتبة الكتب | {short}", bk_desc, "/books/", body, ld=bk_ld), encoding="utf-8")
     for key, (name, intro) in CATEGORIES.items():
         bs = [b for b in BOOKS if b["category"] == key]
         if not bs:
             continue
         body = banner(name, intro, crumbs([(short, "/"), ("مكتبة الكتب", "/books/"), (name, None)])) + f'<div class="wrap">{category_sections(esc, bs, counts)}</div>'
         (root / "c" / key).mkdir(parents=True, exist_ok=True)
-        (root / "c" / key / "index.html").write_text(page(f"{name}: كتب مترجمة | {short}", intro, f"/books/c/{key}/", body), encoding="utf-8")
+        c_ld = coll_ld(f"{name}: كتب مترجمة", f"/books/c/{key}/", intro, [(b["title"], f"/books/{b['slug']}/") for b in bs],
+                       [(short, "/"), ("مكتبة الكتب", "/books/"), (name, f"/books/c/{key}/")])
+        (root / "c" / key / "index.html").write_text(page(f"{name}: كتب مترجمة | {short}", intro, f"/books/c/{key}/", body, ld=c_ld), encoding="utf-8")
         urls.append(f"/books/c/{key}/")
     return urls, redirects

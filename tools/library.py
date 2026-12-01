@@ -23,6 +23,23 @@ SHELL = dict(
 )
 
 
+def coll_ld(name, path, desc, items, trail, kind="CollectionPage"):
+    """JSON-LD for a library section page: CollectionPage (or AboutPage) + ItemList + BreadcrumbList.
+    items: [(title, path)]; trail: [(name, path)] from the library home to this page."""
+    url = SITE + path
+    pg = {"@type": kind, "@id": url + "#page", "name": name, "url": url, "inLanguage": "ar", "description": desc,
+          "isPartOf": {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": NAME},
+          "publisher": {"@id": SITE + "/#org"}, "breadcrumb": {"@id": url + "#crumbs"}}
+    if items:
+        pg["mainEntity"] = {"@type": "ItemList", "numberOfItems": len(items),
+                            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + u, "name": t} for i, (t, u) in enumerate(items)]}
+    crumbs = {"@type": "BreadcrumbList", "@id": url + "#crumbs",
+              "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(trail)]}
+    org = {"@type": "Organization", "@id": SITE + "/#org", "name": "شركة جوجان لخدمات الأعمال", "alternateName": "Googan Business Services Company",
+           "url": "https://googantranslation.com/", "sameAs": ["https://googanconsult.com/", "https://googantranslation.com/", "https://www.bloggoogan.com/"]}
+    return [{"@context": "https://schema.org", "@graph": [org, pg, crumbs]}]
+
+
 def build_library(dist, M):
     """M is the build4 module. Its page shell is switched to the library brand for the duration."""
     saved = {k: getattr(M, k) for k in SHELL}
@@ -97,14 +114,18 @@ def _build(dist, M):
             f'<section class="st-field" id="f-{k}"><div class="sec-head"><h2>{SC.field_icon(k)}{SC.FIELDS[k][0]}</h2><a class="link" href="/studies/f/{k}/">كل دراسات المجال ({len(by_field[k])}) {icon("chev")}</a></div><div class="tiles">{"".join(s_tile(p) for p in by_field[k][:6])}</div></section>'
             for k in fields_live) + '</div>'
     (out / "studies").mkdir(exist_ok=True)
-    (out / "studies" / "index.html").write_text(page(f"الدراسات المترجمة | {NAME}", st_intro[:155] or "دراسات علمية مترجمة إلى العربية مع مصدرها الأصلي.", "/studies/", body), encoding="utf-8")
+    st_desc = st_intro[:155] or "دراسات علمية مترجمة إلى العربية مع مصدرها الأصلي."
+    st_ld = coll_ld("الدراسات المترجمة", "/studies/", st_desc, [(p["title"], p["path"]) for p in studies], [(NAME, "/"), ("الدراسات المترجمة", "/studies/")])
+    (out / "studies" / "index.html").write_text(page(f"الدراسات المترجمة | {NAME}", st_desc, "/studies/", body, ld=st_ld), encoding="utf-8")
     field_urls = []
     for k in fields_live:
         nm, intro = SC.FIELDS[k][0], SC.FIELDS[k][1]
         b = banner(nm, f"{intro} {len(by_field[k])} دراسة.", crumbs([home_c, ("الدراسات المترجمة", "/studies/"), (nm, None)]), pc="pb") + \
             f'<div class="wrap"><nav class="bk-chips" aria-label="مجالات الدراسات">{chips}</nav><div class="tiles st-grid">{"".join(s_tile(p) for p in by_field[k])}</div></div>'
         (out / "studies" / "f" / k).mkdir(parents=True, exist_ok=True)
-        (out / "studies" / "f" / k / "index.html").write_text(page(f"{nm}: دراسات وملخصات | {NAME}", intro, f"/studies/f/{k}/", b), encoding="utf-8")
+        f_ld = coll_ld(f"{nm}: دراسات وملخصات", f"/studies/f/{k}/", intro, [(p["title"], p["path"]) for p in by_field[k]],
+                       [(NAME, "/"), ("الدراسات المترجمة", "/studies/"), (nm, f"/studies/f/{k}/")])
+        (out / "studies" / "f" / k / "index.html").write_text(page(f"{nm}: دراسات وملخصات | {NAME}", intro, f"/studies/f/{k}/", b, ld=f_ld), encoding="utf-8")
         field_urls.append(f"/studies/f/{k}/")
 
     # ---------------- books
@@ -158,7 +179,9 @@ def _build(dist, M):
 <h2>الكتب</h2><p>تُقرأ الكتب على الموقع مباشرة، وفي كل كتاب اسم الجهة التي تُرجم لها ومؤلفوه الأصليون.</p>
 <h2>التواصل والتصحيح</h2><p>لملاحظة أو تصحيح راسلنا عبر <a href="https://www.bloggoogan.com/about/#contact" data-ce><span data-ce-text>البريد الإلكتروني</span></a>. لخدمات الترجمة الأكاديمية والمعتمدة: <a href="{M.TRANSL}">googantranslation.com</a>.</p></div>"""
     (out / "about").mkdir(exist_ok=True)
-    (out / "about" / "index.html").write_text(page(f"عن المكتبة | {NAME}", "مكتبة جوجان: كتب ودراسات ترجمها قسم الترجمة في شركة جوجان لخدمات الأعمال.", "/about/", about), encoding="utf-8")
+    ab_desc = "مكتبة جوجان: كتب ودراسات ترجمها قسم الترجمة في شركة جوجان لخدمات الأعمال."
+    ab_ld = coll_ld("عن المكتبة", "/about/", ab_desc, [], [(NAME, "/"), ("عن المكتبة", "/about/")], kind="AboutPage")
+    (out / "about" / "index.html").write_text(page(f"عن المكتبة | {NAME}", ab_desc, "/about/", about, ld=ab_ld), encoding="utf-8")
     nf = banner("الصفحة غير موجودة", "ربما نُقلت الصفحة. ابدأ من الصفحة الرئيسية للمكتبة.", pc="pb") + '<div class="wrap narrow nf"><p><a class="btn" href="/">الصفحة الرئيسية</a> <a class="btn ghost" href="/studies/">الدراسات المترجمة</a></p></div>'
     (out / "404.html").write_text(page(f"الصفحة غير موجودة | {NAME}", "الصفحة غير موجودة.", "/404", nf, noindex=True), encoding="utf-8")
 
@@ -170,6 +193,19 @@ def _build(dist, M):
     (out / "sitemap.xml").write_text("\n".join(sm + ["</urlset>"]), encoding="utf-8")
     # Google Search Console ownership file for library.bloggoogan.com (keep: Google re-checks it)
     (out / "google575367f51c780846.html").write_text("google-site-verification: google575367f51c780846.html", encoding="utf-8")
+    # llms.txt (llmstxt.org format): plain index of the library for AI assistants; built only from live pages.
+    ll = [f"# {NAME}", "",
+          f"> مكتبة مجانية من شركة جوجان لخدمات الأعمال (الرياض): {len(books.BOOKS)} كتاباً تُقرأ كاملة على الموقع، و{len(studies)} دراسة علمية "
+          "مع قراءة عربية لكل منها أو ترجمتها الكاملة حين تسمح رخصتها، وفي كل صفحة عنوان الدراسة الأصلي ومؤلفوها ومصدرها.", "",
+          "- المحتوى للاطلاع العلمي العام؛ المرجع النهائي هو نص الدراسة الأصلية المذكور في كل صفحة.",
+          "- الموقع الشقيق: موسوعة جوجان https://www.bloggoogan.com/ (دراسات الجدوى والاستثمار في السعودية، والترجمة المعتمدة).",
+          "- الخدمات التجارية: https://googanconsult.com/ (الاستشارات ودراسات الجدوى) و https://googantranslation.com/ (الترجمة المعتمدة والأكاديمية).", "",
+          "## أقسام المكتبة", "", f"- [الدراسات المترجمة]({SITE}/studies/)", f"- [مكتبة الكتب]({SITE}/books/)", f"- [عن المكتبة]({SITE}/about/)"]
+    for k in fields_live:
+        ll += ["", f"## دراسات: {SC.FIELDS[k][0]}", "", f"- [كل دراسات المجال]({SITE}/studies/f/{k}/)"]
+        ll += [f"- [{p['title']}]({SITE}{p['path']}): {p['desc']}" for p in by_field[k]]
+    ll += ["", "## الكتب", ""] + [f"- [{b['title']}]({SITE}/books/{b['slug']}/): {b['desc']}" for b in books.BOOKS]
+    (out / "llms.txt").write_text("\n".join(ll) + "\n", encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     fi = "".join(f'<entry><title>{esc(p["title"])}</title><link href="{SITE}{p["path"]}"/><id>{SITE}{p["path"]}</id><published>{p["published"]}</published><updated>{p["updated"]}</updated><summary>{esc(p["desc"])}</summary></entry>' for p in studies[:30])
     (out / "feed.xml").write_text(f'<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>{NAME}</title><link href="{SITE}/"/><id>{SITE}/</id><updated>{studies[0]["updated"] if studies else today}</updated>{fi}</feed>', encoding="utf-8")
