@@ -74,6 +74,8 @@ async function route(request, env) {
     };
 
     if (url.hostname === "bloggoogan.com") return go("https://www.bloggoogan.com" + url.pathname + url.search);
+    // Production *.pages.dev copy duplicates the site: send it to the real domain (preview hashes keep Cloudflare's own noindex).
+    if (url.hostname === "googan-wiki.pages.dev") return Response.redirect("https://www.bloggoogan.com" + url.pathname + url.search, 301);
     if (url.hostname.startsWith("library.")) return library(request, env, url, path);
     if (path.startsWith("/_library/") || path === "/_library") return notFound();
     // Blogger mobile variant (?m=1 / ?m=0): one 301 straight to the final clean URL (no chain).
