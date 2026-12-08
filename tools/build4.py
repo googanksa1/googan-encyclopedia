@@ -114,6 +114,11 @@ def esc(x):
     return html.escape(x or "", quote=True)
 
 
+HUB_EXTRA = {
+    "certified-translation": 'لطلب الخدمة: <a href="https://googantranslation.com/">مكتب جوجان للترجمة المعتمدة في الرياض</a>. ومن أدلة المدن: <a href="/2026/11/certified-translation-madinah.html">مكاتب الترجمة المعتمدة في المدينة المنورة</a>.',
+    "medical-translation": 'لطلب الخدمة: <a href="https://googantranslation.com/service-details/%D8%AA%D8%B1%D8%AC%D9%85%D8%A9-%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%B7%D8%A8%D9%8A">ترجمة تقرير طبي معتمدة</a> من مكتب جوجان للترجمة المعتمدة.',
+}
+
 HUB_INTRO = {
     "translated-studies": "دراسات علمية منشورة في مجلات محكّمة، ترجمها قسم الترجمة الأكاديمية في جوجان إلى العربية ليستفيد منها الباحثون والطلاب. ننشر الترجمة الكاملة فقط حين تسمح رخصة الدراسة الأصلية بذلك، وننشر لغيرها قراءة عربية في أهم ما جاء فيها. في آخر كل صفحة العنوان الأصلي والمؤلفون والمجلة والسنة ورابط الدراسة.",
     "feasibility": "دراسة الجدوى هي الأداة التي تحدد إن كان المشروع يستحق رأس المال قبل إنفاقه. تجمع هذه الأدلة منهجيات الإعداد خطوة بخطوة، والفرق بين الدراسة التسويقية والفنية والمالية، وكيف تُقرأ مؤشرات مثل صافي القيمة الحالية ومعدل العائد الداخلي وفترة الاسترداد، إضافة إلى دراسات مبدئية لمشاريع في قطاعات مختلفة في السعودية. ابدأ بالأدلة الأشمل في أعلى القائمة إن كنت تتعرف على الموضوع لأول مرة.",
@@ -993,7 +998,7 @@ def build(feed, dist):
         tags = "".join(f'<a href="/topics/{x}/">{TOPICS[x][0]}</a>' for x in other)
         ex = f'<div class="banner-tags"><a href="/topics/">كل المحاور</a>{tags}</div>'
         body = banner(t[0], intro, crumbs([("الموسوعة", "/"), ("المحاور", "/topics/"), (t[0], None)]), ex, pc) + f"""
-{f'<div class="wrap hub-intro prose"><p>{hub_text}</p></div>' if hub_text else ''}
+{f'<div class="wrap hub-intro prose"><p>{hub_text}</p>' + (f'<p>{HUB_EXTRA[k]}</p>' if k in HUB_EXTRA else '') + '</div>' if hub_text else ''}
 <div class="wrap list-grid"><section class="cards" aria-labelledby="list-h"><h2 class="sr" id="list-h">أدلة {t[0]} مرتبة حسب الشمول</h2>{''.join(card(p, i + 1, 'الدليل الأشمل' if i == 0 else None) for i, p in enumerate(lst))}</section>
 <aside class="list-side">{cta(t[2], 'box', t[0])}<div class="side-box"><h2>محاور قريبة</h2><ul class="links">{''.join(f'<li><a href="/topics/{x}/">{TOPICS[x][0]}<em>{len(by_topic[x])}</em></a></li>' for x in other)}</ul></div></aside></div>"""
         ld = [{"@context": "https://schema.org", "@graph": [org, {"@type": "CollectionPage", "@id": f"{SITE}/topics/{k}/#page", "name": t[0], "url": f"{SITE}/topics/{k}/", "inLanguage": "ar",
@@ -1073,7 +1078,7 @@ def build(feed, dist):
 
 <section class="doors"><div class="wrap doors-grid">
 <a class="door pa" href="{CONSULT}"><span class="door-ic">{icon('chart')}</span><b>جوجان للدراسات والاستشارات</b><span>دراسات الجدوى، بحوث السوق، ملفات التمويل الصناعي، إعادة الهيكلة.</span><em>googanconsult.com</em></a>
-<a class="door pb" href="{TRANSL}"><span class="door-ic">{icon('doc')}</span><b>جوجان للترجمة المعتمدة</b><span>ترجمة قانونية وطبية وأكاديمية ووثائق السفارات والتأشيرات.</span><em>googantranslation.com</em></a>
+<a class="door pb" href="{TRANSL}"><span class="door-ic">{icon('doc')}</span><b>مكتب جوجان للترجمة المعتمدة</b><span>ترجمة قانونية وطبية وأكاديمية ووثائق السفارات والتأشيرات.</span><em>googantranslation.com</em></a>
 <a class="door-wa" href="{wa_link('A')}" target="_blank" rel="noopener">{icon('chat')}واتساب قسم الدراسات</a>
 <a class="door-wa" href="{wa_link('B')}" target="_blank" rel="noopener">{icon('chat')}واتساب قسم الترجمة</a>
 </div></section>"""

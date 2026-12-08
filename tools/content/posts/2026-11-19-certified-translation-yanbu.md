@@ -188,7 +188,7 @@ description: دليل الترجمة المعتمدة في ينبع: مكاتب 
 
 ظهرت في بحثنا على خرائط جوجل بتاريخ 18 نوفمبر 2026 ثلاثة مكاتب ترجمة داخل ينبع، وإلى جانبها يبقى الطلب أونلاين خيارًا عمليًا لأصحاب الورديات والملفات الكبيرة واللغات غير الشائعة. في الحالتين: تحقق من متطلبات الجهة أولًا، وصوّر وثائقك كاملة، واطلب الصيغة التي تقبلها الجهة. يمكنك البدء من [صفحة الترجمة المعتمدة أون لاين](https://googantranslation.com/service-details/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%B1%D8%AC%D9%85%D8%A9-%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D9%85%D8%AF%D8%A9-%D8%A3%D9%88%D9%86-%D9%84%D8%A7%D9%8A%D9%86).
 
-وللمدن القريبة أدلة خاصة: [المدينة المنورة](/2026/11/certified-translation-madinah.html)، و[العلا](/2026/11/certified-translation-alula.html)، و[أملج](/2026/11/certified-translation-umluj.html)، و[الوجه](/2026/11/certified-translation-al-wajh.html)، و[ضباء](/2026/11/certified-translation-duba.html)، و[تبوك](/2026/11/certified-translation-tabuk.html). وكل الأدلة في [قسم الترجمة المعتمدة](/topics/certified-translation/).
+وللمدن القريبة أدلة خاصة: [مكاتب الترجمة المعتمدة في المدينة المنورة](/2026/11/certified-translation-madinah.html)، و[العلا](/2026/11/certified-translation-alula.html)، و[أملج](/2026/11/certified-translation-umluj.html)، و[الوجه](/2026/11/certified-translation-al-wajh.html)، و[ضباء](/2026/11/certified-translation-duba.html)، و[تبوك](/2026/11/certified-translation-tabuk.html). وكل الأدلة في [قسم الترجمة المعتمدة](/topics/certified-translation/).
 
 ## مصادر
 
