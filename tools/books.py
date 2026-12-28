@@ -4,6 +4,38 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 BOOKS = [{
+    "slug": "six-secrets-of-successful-management", "file": "six-secrets-of-successful-management.json",
+    "category": "management", "type": "googan", "own": True, "pdf": True,
+    "title": "الأسرار الستة للإدارة الناجحة: منظومة جوجان G6، الدليل التنفيذي للقادة والرؤساء التنفيذيين",
+    "short_title": "الأسرار الستة للإدارة الناجحة",
+    "orig": "", "authors": "", "authors_ar": "شركة جوجان لخدمات الأعمال",
+    "prep": "المستشار الدكتور علي الياسين (المدير التنفيذي)، والمستشار الدكتور محمد الطياش، ومستشارة التسويق الأستاذة جودي علي",
+    "prep_people": ["علي الياسين", "محمد الطياش", "جودي علي"],
+    "edition": "الطبعة الأولى، الرياض 1448هـ / 2026م",
+    "isbn": "978-603-07-4645-3", "deposit": "1448/12872 (مكتبة الملك فهد الوطنية)",
+    "license": "جميع الحقوق محفوظة لشركة جوجان لخدمات الأعمال، ويُوزَّع الكتاب مجانًا لأغراض معرفية وتدريبية", "license_url": "",
+    "desc": "كتاب مجاني من جوجان في القيادة والإدارة التنفيذية: ستة محاور للقيادة والتخطيط والالتزام والقرارات الصعبة والتفويض (DOA) والتواصل، مع 16 نموذجًا وملف Excel. اقرأه أو حمّله PDF.",
+    "credit": "تأليف: شركة جوجان لخدمات الأعمال، إعداد فريق المستشارين في قسم الدراسات والاستشارات",
+    "credit_url": "https://googanconsult.com/", "credit_text": "googanconsult.com",
+    "preview": [], "page_labels": True, "cover_spread": False,
+    "files": [("googan-g6-executive-toolkit.xlsx", "حمّل ملف Excel للنماذج مجانًا")],
+    "fulltext": [
+        ("intro", "مدخل الكتاب: لماذا تتعثر المؤسسات ومنظومة جوجان G6", "لماذا تتعثر مؤسسات لديها مديرون ذوو خبرة، والفرق بين إدارة الأنشطة وقيادة النتائج، ومنظومة جوجان G6، ودليل استخدام الكتاب حسب الدور القيادي، ومسرد المصطلحات.", range(0, 8)),
+        ("axis-1", "المحور الأول: القيادة الفعالة وصناعة القرار", "نموذج جوجان لتشخيص فاعلية القيادة التنفيذية: فصل الملكية عن الإدارة، وبطاقة تقييم الرئيس التنفيذي، ومصفوفة صلاحيات القرار، وخطة 90 يومًا.", [8]),
+        ("axis-2", "المحور الثاني: التحكم بمستقبل المؤسسة والتخطيط الاستراتيجي", "تحويل الاستراتيجية إلى تنفيذ: الخطة في صفحة واحدة، وبطاقة الأداء المتوازن (BSC)، ومصفوفة الأولويات، والمؤشرات الاستباقية.", [9]),
+        ("axis-3", "المحور الثالث: بناء التزام العاملين ورفع الأداء المؤسسي", "الأمان النفسي والمساءلة: استبيان الالتزام السري، واجتماعات 1:1، وخطة تحسين الأداء (PIP)، ومؤشرات الاحتفاظ بالكفاءات.", [10]),
+        ("axis-4", "المحور الرابع: اتخاذ القرارات الصعبة وإدارة الأزمات", "نموذج القرار التنفيذي الحاسم: مصائد التحيز والتكلفة الغارقة، ومصفوفة البدائل، وإدارة المخاطر وفق ISO 31000، والمراجعة القانونية.", [11]),
+        ("axis-5", "المحور الخامس: التفويض والحوكمة والتحرر من الإدارة الدقيقة", "مصفوفة تفويض الصلاحيات (DOA)، ومصفوفة RACI، وقاعدة Oncken & Wass، والإدارة بالاستثناء، وحوكمة مجلس الإدارة.", [12]),
+        ("axis-6", "المحور السادس: التواصل القيادي وإدارة الرسائل المؤسسية", "نموذج التواصل القيادي المتسق: مصفوفة الاتصال وأصحاب المصلحة، ومحضر الاجتماع التنفيذي، وخطة اتصال الأزمات، وقيادة التغيير (Kotter).", [13]),
+        ("case-study", "دراسة حالة شاملة: إعادة بناء الأداء الإداري لشركة صناعية متعثرة", "تطبيق المحاور الستة على شركة صناعية افتراضية بالريال السعودي: خط الأساس، والتشخيص، وإيقاف خط خاسر، والتفويض، وخطة 90 يومًا، والتدفقات النقدية.", [14]),
+        ("toolkit", "حقيبة الأدوات التنفيذية: 16 نموذجًا قابلًا للتطبيق", "النماذج الستة عشر في الكتاب مع أمثلتها المحلولة، وكل نموذج متاح في ملف Excel المرافق.", [15]),
+        ("appendices", "ملاحق تنفيذية: ورشة العمل وخارطة 12 شهرًا وبطاقة الجاهزية والأسئلة الشائعة", "دليل ورشة القيادة العليا ليوم عمل، وخارطة التحول لاثني عشر شهرًا، وبطاقة الجاهزية (24 نقطة)، والمقارنة التنفيذية، والأسئلة الشائعة، وميثاق القائد.", range(16, 22)),
+        ("about-references", "عن جوجان وفريق الإعداد والمراجع العلمية", "نبذة عن شركة جوجان لخدمات الأعمال وفريق المستشارين، وقائمة المراجع العلمية والمهنية الموثقة (APA 7).", range(22, 25)),
+    ],
+    "guide": "g6",
+    "consult_url": "https://googanconsult.com/service-details/%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9-%D9%87%D9%8A%D9%83%D9%84%D8%A9-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D9%88%D8%AA%D8%AD%D8%B3%D9%8A%D9%86-%D8%A7%D9%84%D8%A3%D8%AF%D8%A7%D8%A1",
+    "feas_url": "https://googanconsult.com/service-details/%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%AF%D9%88%D9%89-%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1",
+}, {
     "slug": "from-idea-to-successful-business", "file": "from-idea-to-successful-business.json",
     "category": "business", "type": "googan", "own": True, "pdf": True,
     "title": "من الفكرة إلى المشروع الناجح: الدليل العملي الشامل لتأسيس المشاريع وإعداد دراسات الجدوى وإدارة الاستثمار من الصفر إلى التشغيل",
@@ -66,6 +98,7 @@ WITHDRAWN = ["advanced-curriculum-1", "advanced-curriculum-2", "advanced-curricu
 # Subject categories (shown as sections on /books/ and as their own pages /books/c/<key>/).
 # Add a new subject here, then give each book "category": "<key>" and a "type" from TYPES.
 CATEGORIES = {
+    "management": ("القيادة والإدارة التنفيذية", "إصدارات جوجان المجانية في القيادة والحوكمة والإدارة التنفيذية، تُقرأ على الموقع نصًّا ومصوّرة وتُحمَّل مجانًا مع نماذجها التطبيقية."),
     "business": ("ريادة الأعمال ودراسات الجدوى", "إصدارات معرفية مجانية من جوجان في تأسيس المشاريع ودراسات الجدوى وإدارة الاستثمار، تُقرأ على الموقع وتُحمَّل مجانًا."),
     "health": ("الصحة والطب البديل", "كتب مترجمة في الصحة والطب البديل والتكميلي، تُنشر للاطلاع والمعرفة ولا تغني عن استشارة الطبيب."),
     "islam": ("التعريف بالإسلام", "كتب في التعريف بالإسلام بلغات مختلفة، منها كتب أهداها مترجموها إلى مكتبة جوجان."),
@@ -180,6 +213,12 @@ def build_books(dist, *, page, banner, crumbs, esc, icon, transl, short, ver):
             (root / bk["slug"]).mkdir(parents=True, exist_ok=True)
             shutil.copy(HERE / "content" / "books" / pdf_name, root / bk["slug"] / pdf_name)
         dl_btn = (f' <a class="btn ghost" href="{base}{pdf_name}" download>{icon("book")}حمّل الكتاب مجانًا (PDF)</a>' if bk.get("pdf") else "")
+        fdir = HERE / "content" / "books" / f"{bk['slug']}-files"
+        if bk.get("files") and fdir.exists():
+            shutil.copytree(fdir, root / bk["slug"] / "files", dirs_exist_ok=True)
+            dl_btn += "".join(f' <a class="btn ghost" href="{base}files/{f}" download>{icon("doc")}{esc(t)}</a>' for f, t in bk["files"])
+        if bk.get("fulltext"):
+            dl_btn = f' <a class="btn ghost" href="{base}text/{bk["fulltext"][0][0]}/">{icon("doc")}اقرأه نصًّا على الموقع</a>' + dl_btn
         credit = f'<p class="bk-credit">{icon("book")}<span>{esc(bk["credit"])}.{clink}</span></p>'
         toc_cards = "".join(
             f'<li><a href="{read}#p={s["page"]}"><span class="bk-ch">{esc(s["title"])}</span>{"<b>" + esc(s["sub"]) + "</b>" if s.get("sub") else ""}{"<small>صفحة " + str(s.get("printed", s["page"] - 1)) + "</small>" if bk.get("page_labels", True) else ""}</a></li>'
@@ -194,15 +233,26 @@ def build_books(dist, *, page, banner, crumbs, esc, icon, transl, short, ver):
         who = " ".join(x for x in (esc(bk.get("authors_ar", "")), f'<span dir="ltr">({esc(bk["authors"])})</span>' if bk.get("authors") else "") if x)
         who_row = f'<div><dt>{"المؤلفان" if bk.get("page_labels", True) else "التأليف"}</dt><dd>{who}</dd></div>' if who else ""
         if bk.get("own"):
-            lic = f'<a href="{bk["license_url"]}" rel="license">{esc(bk["license"])}</a>'
-            info = f"""<dl class="bk-info"><div><dt>التأليف</dt><dd>{esc(bk["authors_ar"])}</dd></div><div><dt>إعداد</dt><dd>{esc(bk["prep"])}</dd></div><div><dt>الطبعة</dt><dd>{esc(bk["edition"])}</dd></div><div><dt>التصنيف</dt><dd><a href="/books/c/{bk['category']}/">{CATEGORIES[bk["category"]][0]}</a>، {TYPES[bk["type"]]}</dd></div><div><dt>عدد الصفحات</dt><dd>{npg} صفحة</dd></div><div><dt>الإتاحة</dt><dd>قراءة مجانية على الموقع بتقليب الصفحات، وتحميل مجاني بصيغة PDF</dd></div><div><dt>الترخيص</dt><dd>{lic}</dd></div></dl>"""
+            lic = f'<a href="{bk["license_url"]}" rel="license">{esc(bk["license"])}</a>' if bk.get("license_url") else esc(bk["license"])
+            isbn = (f'<div><dt>ردمك (ISBN)</dt><dd dir="ltr">{esc(bk["isbn"])}</dd></div>' if bk.get("isbn") else "") + (f'<div><dt>رقم الإيداع</dt><dd>{esc(bk["deposit"])}</dd></div>' if bk.get("deposit") else "")
+            avail = "قراءة مجانية نصًّا على الموقع وبتقليب الصفحات، وتحميل مجاني بصيغة PDF وملف Excel للنماذج" if bk.get("fulltext") else "قراءة مجانية على الموقع بتقليب الصفحات، وتحميل مجاني بصيغة PDF"
+            info = f"""<dl class="bk-info"><div><dt>التأليف</dt><dd>{esc(bk["authors_ar"])}</dd></div><div><dt>إعداد</dt><dd>{esc(bk["prep"])}</dd></div><div><dt>الطبعة</dt><dd>{esc(bk["edition"])}</dd></div>{isbn}<div><dt>التصنيف</dt><dd><a href="/books/c/{bk['category']}/">{CATEGORIES[bk["category"]][0]}</a>، {TYPES[bk["type"]]}</dd></div><div><dt>عدد الصفحات</dt><dd>{npg} صفحة</dd></div><div><dt>الإتاحة</dt><dd>{avail}</dd></div><div><dt>الحقوق</dt><dd>{lic}</dd></div></dl>"""
         else:
             info = f"""<dl class="bk-info">{orig_row}{who_row}<div><dt>الترجمة والتدقيق</dt><dd>{esc(bk.get("translator_line", "شركة جوجان لخدمات الأعمال، لجمعية المشعل الخيرية وقويم"))}</dd></div><div><dt>التصنيف</dt><dd><a href="/books/c/{bk['category']}/">{CATEGORIES[bk["category"]][0]}</a>، {TYPES[bk["type"]]}</dd></div><div><dt>عدد الصفحات</dt><dd>{npg} صفحة</dd></div><div><dt>الإتاحة</dt><dd>قراءة مجانية على الموقع بتقليب الصفحات</dd></div></dl>"""
+        full_html = guide_html = ""
+        if bk.get("fulltext"):
+            import book_text as BT
+            t_urls, chapters = BT.build_fulltext(bk, secs, root, page=page, banner=banner, crumbs=crumbs, esc=esc, icon=icon, short=short,
+                                                 site=page.__globals__["SITE"], cat_name=CATEGORIES[bk["category"]][0])
+            urls.extend(t_urls)
+            full_html = BT.chapters_html(chapters, esc, icon)
+            if bk.get("guide") == "g6":
+                guide_html = BT.guide_g6(bk, chapters, esc, icon)
         body = banner(esc(bk["title"]), esc(bk["desc"]), crumbs([(short, "/"), ("مكتبة الكتب", "/books/"), (CATEGORIES[bk["category"]][0], f"/books/c/{bk['category']}/"), (bk["title"], None)])) + f"""
 <div class="wrap bk-top"><a class="bk-cover" href="{read}#p=1"><img src="{base}pages/001.webp" alt="غلاف كتاب {esc(bk['title'])}" width="420" height="625"></a>
 <div class="bk-top-copy">{info}<p class="bk-go"><a class="btn" href="{read}">{icon('book')}اقرأ الكتاب</a>{dl_btn}</p>{credit}</div></div>
-<div class="wrap bk-contents"><h2>فهرس الكتاب</h2><p class="bk-hint">اختر فصلاً ليُفتح الكتاب على صفحته مباشرة.</p><ol class="bk-chs">{toc_cards}</ol></div>
-{pre_html}"""
+{full_html}<div class="wrap bk-contents"><h2>{"فهرس الكتاب المصوّر" if bk.get("fulltext") else "فهرس الكتاب"}</h2><p class="bk-hint">اختر فصلاً ليُفتح الكتاب على صفحته مباشرة.</p><ol class="bk-chs">{toc_cards}</ol></div>
+{pre_html}{guide_html}"""
         (root / bk["slug"]).mkdir(parents=True, exist_ok=True)
         ld = [{"@context": "https://schema.org", "@type": "Book", "name": bk["title"], "inLanguage": bk.get("lang", "ar"), "numberOfPages": npg,
                "author": [{"@type": "Person", "name": n.strip()} for n in bk["authors"].split("&") if n.strip()],
@@ -214,7 +264,10 @@ def build_books(dist, *, page, banner, crumbs, esc, icon, transl, short, ver):
             for k in ("translator", "translationOfWork"): ld[0].pop(k, None)
             ld[0]["author"] = {"@type": "Organization", "name": bk["authors_ar"], "url": bk.get("credit_url")}
             ld[0]["contributor"] = [{"@type": "Person", "name": n} for n in bk.get("prep_people", [])]
-            ld[0]["bookEdition"] = bk.get("edition"); ld[0]["license"] = bk.get("license_url"); ld[0]["isAccessibleForFree"] = True
+            ld[0]["bookEdition"] = bk.get("edition"); ld[0]["isAccessibleForFree"] = True
+            if bk.get("license_url"): ld[0]["license"] = bk["license_url"]
+            if bk.get("isbn"): ld[0]["isbn"] = bk["isbn"]; ld[0]["@id"] = page.__globals__["SITE"] + base + "#book"
+            if bk.get("fulltext"): ld[0]["hasPart"] = [{"@type": "Chapter", "name": c[1], "url": page.__globals__["SITE"] + c[0]} for c in chapters]
             if bk.get("pdf"): ld[0]["encoding"] = {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": page.__globals__["SITE"] + base + pdf_name}
         (root / bk["slug"] / "index.html").write_text(page(f"{bk['title']} | {short}", bk["desc"], base, body, ld=ld, og_image=page.__globals__["SITE"] + base + "pages/001.webp"), encoding="utf-8")
         urls.append(base)
